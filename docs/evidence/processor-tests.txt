@@ -1,0 +1,30 @@
+test_health (test_api.ApiTests.test_health) ... skipped 'fastapi/httpx not installed'
+test_missing_file_is_transient_503_and_not_cached (test_api.ApiTests.test_missing_file_is_transient_503_and_not_cached) ... skipped 'fastapi/httpx not installed'
+test_path_traversal_rejected (test_api.ApiTests.test_path_traversal_rejected) ... skipped 'fastapi/httpx not installed'
+test_probe_ok_then_replayed (test_api.ApiTests.test_probe_ok_then_replayed) ... skipped 'fastapi/httpx not installed'
+test_recommendations_cold_start (test_api.ApiTests.test_recommendations_cold_start) ... skipped 'fastapi/httpx not installed'
+test_recommendations_reject_bad_input (test_api.ApiTests.test_recommendations_reject_bad_input) ... skipped 'fastapi/httpx not installed'
+test_validation_errors (test_api.ApiTests.test_validation_errors) ... skipped 'fastapi/httpx not installed'
+test_concurrent_duplicates_execute_once (test_logic.JobTests.test_concurrent_duplicates_execute_once) ... ok
+test_failure_is_not_cached_so_retry_really_retries (test_logic.JobTests.test_failure_is_not_cached_so_retry_really_retries) ... ok
+test_same_key_runs_once (test_logic.JobTests.test_same_key_runs_once) ... ok
+test_make_thumbnails_mock_writes_files (test_logic.MediaTests.test_make_thumbnails_mock_writes_files) ... ok
+test_parse_ffprobe (test_logic.MediaTests.test_parse_ffprobe) ... ok
+test_parse_rejects_bad_streams (test_logic.MediaTests.test_parse_rejects_bad_streams) ... ok
+test_thumbnail_plan (test_logic.MediaTests.test_thumbnail_plan) ... ok
+test_corrupt_file_is_a_permanent_rejection (test_logic.RealMediaTests.test_corrupt_file_is_a_permanent_rejection) ... ok
+test_probe_and_thumbnails_on_a_generated_video (test_logic.RealMediaTests.test_probe_and_thumbnails_on_a_generated_video) ... ok
+test_cold_start_falls_back_to_popularity (test_logic.RecommenderTests.test_cold_start_falls_back_to_popularity) ... ok
+test_completed_titles_are_excluded (test_logic.RecommenderTests.test_completed_titles_are_excluded) ... ok
+test_garbage_history_is_ignored_safely (test_logic.RecommenderTests.test_garbage_history_is_ignored_safely) ... ok
+test_history_shifts_ranking_toward_watched_category (test_logic.RecommenderTests.test_history_shifts_ranking_toward_watched_category) ... ok
+test_limit_and_determinism (test_logic.RecommenderTests.test_limit_and_determinism) ... ok
+test_recent_watching_outweighs_old (test_logic.RecommenderTests.test_recent_watching_outweighs_old) ... ok
+test_disguised_file_is_caught (test_logic.ValidationTests.test_disguised_file_is_caught) ... ok
+test_rejects_bad_extension_mime_size_and_content (test_logic.ValidationTests.test_rejects_bad_extension_mime_size_and_content) ... ok
+test_valid_mp4_and_webm (test_logic.ValidationTests.test_valid_mp4_and_webm) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.695s
+
+OK (skipped=7)

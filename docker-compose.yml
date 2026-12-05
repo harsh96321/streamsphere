@@ -1,0 +1,65 @@
+# Local / staging-like stack. Secrets come from .env (never committed). See .env.example.
+x-api-env: &api-env
+  NODE_ENV: ${NODE_ENV:-development}
+  DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+  JWT_SECRET: ${JWT_SECRET}
+  PLAYBACK_SECRET: ${PLAYBACK_SECRET}
+  PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET}
+  STORAGE_SIGNING_SECRET: ${STORAGE_SIGNING_SECRET}
+  PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:4000}
+  CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+  PROCESSOR_URL: http://processor:8000
+  STORAGE_DIR: /data/media
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: "${POSTGRES_USER}", POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: "${POSTGRES_DB}" }
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]   # loopback only; never publish the database
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"], interval: 5s, timeout: 3s, retries: 10 }
+    restart: unless-stopped
+
+  migrate:
+    image: postgres:16-alpine
+    depends_on: { postgres: { condition: service_healthy } }
+    environment: { PGHOST: postgres, PGUSER: "${POSTGRES_USER}", PGPASSWORD: "${POSTGRES_PASSWORD}", PGDATABASE: "${POSTGRES_DB}", SEED_DEMO: "${SEED_DEMO:-1}" }
+    volumes: ["./db/migrations:/migrations:ro", "./db/seeds:/seeds:ro", "./db/migrate.sh:/migrate.sh:ro"]
+    entrypoint: ["/bin/sh", "/migrate.sh"]
+    restart: "no"
+
+  api:
+    build: ./api
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    environment: *api-env
+    ports: ["${API_PORT:-4000}:4000"]
+    volumes: [media:/data/media]
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://localhost:4000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 10s, timeout: 3s, retries: 5 }
+    restart: unless-stopped
+    stop_grace_period: 15s
+
+  worker:
+    build: ./api
+    command: ["node", "src/worker.js"]
+    depends_on: { migrate: { condition: service_completed_successfully }, processor: { condition: service_healthy } }
+    environment: *api-env
+    restart: unless-stopped
+    stop_grace_period: 40s    # lets an in-flight job finish before SIGKILL
+
+  processor:
+    build: ./processor
+    environment: { STORAGE_DIR: /data/media }
+    volumes: [media:/data/media]
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/healthz').status==200 else 1)"], interval: 10s, timeout: 3s, retries: 5 }
+    deploy: { resources: { limits: { cpus: "1.5", memory: 1g } } }   # transcoding must not starve the API
+    restart: unless-stopped
+
+  web:
+    build: { context: ./web, args: { NEXT_PUBLIC_API_URL: "${PUBLIC_API_URL:-http://localhost:4000}" } }
+    depends_on: [api]
+    ports: ["${WEB_PORT:-3000}:3000"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  media:

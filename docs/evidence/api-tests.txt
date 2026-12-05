@@ -1,0 +1,44 @@
+ok 1 - every implemented route is documented
+ok 2 - every documented route is implemented
+ok 3 - no duplicate documented routes
+ok 4 - free title needs no subscription
+ok 5 - paid title without subscription
+ok 6 - live subscription on matching tier
+ok 7 - lower tier cannot watch higher tier
+ok 8 - period ended: expired, even though status still says active
+ok 9 - boundary: ends_at is exclusive
+ok 10 - canceled subscription stays valid until its end date
+ok 11 - expired status never grants access
+ok 12 - subscription not started yet does not grant access
+ok 13 - unpublished content is never playable
+ok 14 - subscriber starts a session and the token authorizes playback
+ok 15 - no subscription: paid title denied, free title allowed
+ok 16 - plan tier is enforced
+ok 17 - unknown title is 404-style, not a leak
+ok 18 - CAPSTONE: old playback link stops working once the subscription expires
+ok 19 - CAPSTONE: expiry mid-stream revokes the session on next heartbeat
+ok 20 - replaying the previous token after a heartbeat is rejected
+ok 21 - token is dead after the session ends, and after it expires
+ok 22 - another user cannot heartbeat or end my session
+ok 23 - concurrent stream limit: standard allows 2, third device is refused
+ok 24 - race: two simultaneous starts with a limit of 1 yield exactly one session
+ok 25 - switching titles on the same device replaces its session instead of counting twice
+ok 26 - idle sessions expire and free their slot
+ok 27 - progress sync: newer wins, stale or duplicate writes do not move it backwards, completion flagged
+ok 28 - position beyond runtime is clamped
+ok 29 - tampered or garbage tokens never reach the data layer
+ok 30 - round trip
+ok 31 - expired token is rejected
+ok 32 - tampered payload is rejected
+ok 33 - wrong secret and malformed input are rejected
+ok 34 - refuses to sign with a weak secret
+ok 35 - legal and illegal job transitions
+ok 36 - failure with attempts left schedules a retry with backoff
+ok 37 - failure with attempts exhausted goes to dead, not forever-retry
+ok 38 - backoff grows and is capped
+ok 39 - password hashing
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# skipped 0

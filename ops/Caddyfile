@@ -1,0 +1,9 @@
+# Reverse proxy with automatic HTTPS (Let's Encrypt). Replace the hostnames; DNS A records must point at the VM.
+app.example.com {
+  reverse_proxy web:3000
+  encode gzip
+}
+api.example.com {
+  reverse_proxy api:4000
+  header { Strict-Transport-Security "max-age=31536000" ; -Server }
+}

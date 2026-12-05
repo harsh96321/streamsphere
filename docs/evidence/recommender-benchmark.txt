@@ -1,0 +1,3 @@
+   500 candidates /   50 history: median     1.4 ms  (max 2.3 ms)
+  5000 candidates /  200 history: median    15.9 ms  (max 19.2 ms)
+ 20000 candidates / 1000 history: median    88.2 ms  (max 127.0 ms)
