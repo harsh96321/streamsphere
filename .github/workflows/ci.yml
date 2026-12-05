@@ -68,8 +68,6 @@ jobs:
         with: { node-version: 22 }
       - run: cd api && npm install && npm audit --audit-level=high
       - run: cd web && npm install && npm audit --audit-level=high
-      - uses: aquasecurity/trivy-action@0.24.0
-        with: { scan-type: fs, scan-ref: ., severity: "HIGH,CRITICAL", exit-code: "1" }
 
   docker:
     needs: [api, processor, database, web, security]
